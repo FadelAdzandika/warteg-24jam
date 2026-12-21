@@ -1,8 +1,41 @@
-<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Warteg 24 Jam</title>
+<!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Warteg 24 Jam</title><link rel=manifest href="manifest.webmanifest"><link rel=apple-touch-icon href="apple-touch-icon.png"><meta name=theme-color content="#ae392e"><meta name=apple-mobile-web-app-capable content=yes>
 <style>
 *{box-sizing:border-box;touch-action:manipulation}body{margin:0;overflow:hidden;color:#422937;font: bold 14px "Trebuchet MS",sans-serif;background:#f6ba95}canvas{display:block;width:100%;height:100dvh;cursor:pointer}header,nav,aside,#toast{position:fixed;left:50%;transform:translateX(-50%);width:min(96%,540px)}header{top:max(10px,env(safe-area-inset-top));pointer-events:none}button,.box,nav,aside,#toast{border:2px solid #432838;background:#fff6dc;color:inherit;border-radius:17px;box-shadow:0 3px #432838}button{font:inherit;min-height:44px;min-width:44px;padding:6px 10px;cursor:pointer;pointer-events:auto}button:active{transform:translateY(2px);box-shadow:none}button:disabled{opacity:.55}section,.row{display:flex;align-items:center;justify-content:space-between;gap:5px}.box{padding:10px 12px}.stars{color:#cf472c}.goal{font-size:12px;background:#244f59;color:white;padding:8px 12px}header section+section{margin-top:8px}section div{display:flex;gap:4px}.on,.go{background:#d74732;color:white}nav{bottom:max(12px,env(safe-area-inset-bottom));display:flex;padding:5px;border-radius:23px}nav button{flex:1;border:none;box-shadow:none;font-size:12px;padding:3px}svg{display:block;margin:auto auto 3px;width:29px;height:29px}aside{bottom:94px;max-height:54dvh;overflow:auto;padding:15px 17px 20px;border-radius:24px;animation:up .22s ease-out}h2{margin:0;font-size:21px}.row{flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed #bda68d}small{display:block;font-weight:500;font-size:13px;margin-top:4px}p{line-height:1.45}.bill{font-family:monospace;background:#fffaea}#toast{width:max-content;max-width:94%;text-align:center;bottom:105px;padding:10px 16px;background:#422937;color:white;pointer-events:none}aside:not([hidden])+#toast{bottom:auto;top:112px} @keyframes up{from{transform:translate(-50%,60px);opacity:0}}@media(max-width:370px){.box{padding:8px 5px}header{font-size:12px}}
+
+header section+section{gap:4px}
+header button{padding:0 4px;min-width:36px;min-height:39px;border-radius:13px;white-space:nowrap;box-shadow:inset 0 -3px #48273718,0 3px #432838}
+header .goal{flex:1;min-width:0;padding:0 8px;text-align:left;overflow:hidden;text-overflow:ellipsis;background:#206368;color:#fff8d8}
+#ordbtn{font-size:11px;background:#ffdc85}
+#speeds{gap:0;background:#432838;border-radius:13px;box-shadow:0 3px #432838}
+#speeds button{min-width:32px;font-size:13px;border-radius:0;border-inline-width:1px}
+#speeds button:first-child{border-radius:13px 0 0 13px;border-left-width:2px}
+#speeds button:last-child{border-radius:0 13px 13px 0;border-right-width:2px}
+#inboxBtn,#sndBtn{position:relative;font-size:17px}
+.dot{position:absolute;right:-4px;top:-7px;min-width:18px;padding:0 3px;background:#c72b37;color:white;font:900 11px/16px sans-serif;border:1.5px solid #fff5db;border-radius:14px}
+#cash{color:#17665e}
+.jlv,.mission,.msgrow,.chat{margin-top:9px;border-radius:15px}
+.jlv{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 12px;background:#225d60;color:#fff9df;padding:13px;border:2px solid #432838;box-shadow:0 3px #432838}
+.jlv b{font-size:17px}.jlv span{color:#ffdd76;text-align:right}.jlv small{margin:0;font-weight:bold}
+.jlv .bar{background:#153d43;border-radius:10px;padding:3px}.jlv .bar i{display:block;background:#ffcb57;height:8px;border-radius:7px;box-shadow:inset 0 2px #fff6}
+.mission{background:#f0e4cc;border:1px dashed #c6ab90;color:#756250;padding:11px 13px;line-height:1.35}
+.mission.done{background:#def1d7;color:#226258;border:1px solid #99c8a4}
+.mission.now{background:#ffdf8d;border:2px solid #873e2d;color:#532e28;box-shadow:0 2px #ba643e}
+.mission small{font-weight:bold}
+.msgrow{display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px;background:#fffdf1;border:1px solid #dac4a5}
+.avatar{background:#ffda99;border:1.5px solid #663844;border-radius:50%;font-size:23px;width:42px;line-height:39px;text-align:center}
+.who{flex:1;min-width:0}.who small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msgrow time{font-size:11px;align-self:flex-start}
+.msgrow.unread{background:#d7f2df;border-color:#60a996}.unread time{color:#166258}.unread time:after{content:'';display:block;margin:7px 0 0 auto;background:#dc5034;width:9px;height:9px;border-radius:50%}
+.chat{display:flex;flex-direction:column;gap:9px;background:radial-gradient(#3579711c 1px,transparent 1.5px) 0 0/13px 13px,#d9e8cf;padding:14px 10px}
+.bubble{align-self:flex-start;background:#fffdf3;padding:10px 13px;max-width:85%;line-height:1.45;overflow-wrap:anywhere;border-radius:4px 15px 15px;box-shadow:0 2px #492d392b;font-weight:500}
+.bubble.me{align-self:flex-end;background:#226461;color:white;border-radius:15px 4px 15px 15px}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.choices button{flex:1 1 120px;overflow-wrap:anywhere}
+#toast.big{background:#ffda74;color:#492d39;font-size:17px;line-height:1.35;padding:14px 20px;border:3px solid #492d39;box-shadow:inset 0 3px #fff6c3,0 5px #492d39,0 9px 16px #492d3933;animation:celebrate .35s ease-out}
+@keyframes celebrate{from{opacity:0;transform:translate(-50%,12px) scale(.8)}65%{transform:translateX(-50%) scale(1.04)}}
+@media(max-width:400px){header section+section{gap:3px}header .goal{font-size:11px;padding:0 5px}#ordbtn{font-size:10px;padding:0 3px}aside{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){aside,#toast.big{animation:none}}
 </style>
-<canvas id="world"></canvas><header><section class=box><span id=clock></span><b id=cash></b><span class=stars id=rep></span></section><section><span class="box goal" id=goal></span><button id=ordbtn hidden onclick="openTab(7)"></button><div id=speeds></div></section></header><nav></nav><aside hidden></aside><div hidden id=toast></div>
+<canvas id="world"></canvas><header><section class=box><span id=clock></span><b id=cash></b><span class=stars id=rep></span></section><section><button class="box goal" id=goal onclick="openTab(9)"></button><button id=ordbtn hidden onclick="openTab(7)"></button><div id=speeds></div><button id=inboxBtn onclick="openTab(10)" aria-label="Pesan">💬<i class=dot hidden></i></button><button id=sndBtn onclick="toggleSound()" aria-label="Suara">🔊</button></section></header><nav></nav><aside hidden></aside><div hidden id=toast></div>
 <script>
 const CONFIG={minutesPerSecond:3,sizeBase:.45,sizeStep:.09,walk:95,capital:450,rep:3,days:30,target:45000,rent:600,electric:45,goal:40,bonus:150,wait:55,eat:46,loss:.022,gain:.004,staff:{roles:[['Pelayan',150,'Layani antrean'],['Tukang cuci',95,'Bereskan piring'],['Koki',190,'Masak stok rendah']],max:4,
 // sifat: nama, kecepatan, gaji, keterangan
@@ -32,31 +65,43 @@ traffic:[.21,.088,.025],prices:[.8,1,1.25],wages:[155,95,190],costs:[140,220,170
 food:[['Nasi',6,36,24,24,390,'#fffbe3'],['Telur balado',11,32,9,25,310,'#f15a31'],['Orek tempe',7,18,12,18,360,'#b66028'],['Sayur lodeh',8,21,10,20,235,'#97b749'],['Ayam goreng',19,60,9,34,330,'#ec922d'],['Ikan tongkol',16,48,9,29,300,'#897281'],['Perkedel',9,26,11,20,285,'#f6bc44'],['Rendang',28,88,10,42,480,'#833828']],
 types:[['Kantoran','#80cbef',35,[4,5,1,7]],['Ojol','#18b969',40,[4,1,5,7]],['Mahasiswa','#e85c43',17,[2,3,6,1]],['Bapak proyek','#ff993a',46,[4,5,7,1]],['Begadang','#9d79d6',30,[1,2,4,6]],['Vlogger','#ff87ab',55,[4,5,7]],['Langganan','#1bb5ab',45,[3,1,2]]]};
 const C=CONFIG,ST=C.staff,F=C.food,$=s=>document.querySelector(s),cv=$('canvas'),g=cv.getContext('2d'),panel=$('aside'),money=n=>'Rp'+Math.round(n*1000).toLocaleString('id-ID'),pick=a=>a[Math.floor(Math.random()*a.length)],time=m=>[Math.floor(m/60)%24,m%60].map(v=>String(v).padStart(2,'0')).join(':'),stats=()=>({sales:0,cost:0,waste:0,lost:0,count:0,buy:0,group:0,story:[]});
-function fresh(){return {day:1,m:300,c:C.capital,r:C.rep,start:C.rep,price:1,slots:[0,1,2,3,4,5],stock:F.map((f,i)=>i<6?f[3]:0),age:F.map(()=>0),queue:[],people:[],dirty:[],staff:[],cand:[],u:[],a:stats(),intro:1,loc:0,br:{},deco:[],ach:{},life:{served:0,orders:0},loan:0,pantry:F.map((_,i)=>i<6?2:0),mkt:F.map(()=>1),rumor:null,event:'',until:0,choice:false,end:'',bill:null}}
-let S;try{S=JSON.parse(localStorage.warteg24)}catch{} S=S||fresh();if(!Array.isArray(S.staff)||typeof S.staff[0]=='boolean')S.staff=[];if(!S.cand||!S.cand.length)S.cand=candidates();if(S.choice===true)S.choice='preman';if(!S.a.story)S.a.story=[];if(!S.reg)planDay();S.loc??=0;S.br??={};S.deco??=[];S.ach??={};S.life??={served:S.a.count||0,orders:0};S.loan??=0;S.pantry??=F.map((_,i)=>i<6?2:0);S.mkt??=F.map(()=>1);for(let w of [...S.staff,...S.cand,...Object.values(S.br).flatMap(b=>[...b.staff,...b.cand])]){w.xp??=0;w.lv??=1}S.end='';
+function fresh(){return {day:1,m:300,c:C.capital,r:C.rep,start:C.rep,price:1,slots:[0,1,2,3,4,5],stock:F.map((f,i)=>i<6?f[3]:0),age:F.map(()=>0),queue:[],people:[],dirty:[],staff:[],cand:[],u:[],a:stats(),intro:1,loc:0,br:{},deco:[],ach:{},life:{served:0,orders:0},loan:0,cert:0,hype:0,jxp:0,mis:0,inbox:[],pantry:F.map((_,i)=>i<6?2:0),mkt:F.map(()=>1),rumor:null,event:'',until:0,choice:false,end:'',bill:null}}
+let S;try{S=JSON.parse(localStorage.warteg24)}catch{} S=S||fresh();if(!Array.isArray(S.staff)||typeof S.staff[0]=='boolean')S.staff=[];if(!S.cand||!S.cand.length)S.cand=candidates();if(S.choice===true)S.choice='preman';if(!S.a.story)S.a.story=[];if(!S.reg)planDay();S.loc??=0;S.br??={};S.deco??=[];S.ach??={};S.life??={served:S.a.count||0,orders:0};S.loan??=0;S.cert??=0;S.jxp??=0;S.mis??=0;S.inbox??=[];S.pantry??=F.map((_,i)=>i<6?2:0);S.mkt??=F.map(()=>1);for(let w of [...S.staff,...S.cand,...Object.values(S.br).flatMap(b=>[...b.staff,...b.cand])]){w.xp??=0;w.lv??=1}S.end='';
 let speed=1,tab=-1,t=0,wdt=0,fx=[],timer,scale,ox,oy,targets=[],last=performance.now(),acc=0;
 function save(){try{localStorage.warteg24=JSON.stringify(S)}catch{}}
-function say(v){let e=$('#toast');e.hidden=false;e.textContent=v;clearTimeout(timer);timer=setTimeout(()=>e.hidden=true,2100)}
+function say(v,big){let e=$('#toast');e.hidden=false;e.textContent=v;e.className=big?'big':'';clearTimeout(timer);timer=setTimeout(()=>e.hidden=true,big?3400:2100)}
+// ===== SUARA (WebAudio, tanpa file) =====
+let AC=null,SND=true,beat=0;try{SND=localStorage.warteg24snd!=='0'}catch{}
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch{}}if(AC&&AC.state=='suspended')AC.resume();return AC}
+function tone(fq,d=.12,type='sine',v=.15,when=0,slide=0){if(!SND)return;let a=ac();if(!a)return;let t0=a.currentTime+when,o=a.createOscillator(),gn=a.createGain();o.type=type;o.frequency.setValueAtTime(fq,t0);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t0+d);gn.gain.setValueAtTime(v,t0);gn.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(gn).connect(a.destination);o.start(t0);o.stop(t0+d+.02)}
+function noise(d=.3,v=.08,fq=2000,when=0){if(!SND)return;let a=ac();if(!a)return;let n=a.createBufferSource(),b=a.createBuffer(1,Math.ceil(a.sampleRate*d),a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1;n.buffer=b;let fl=a.createBiquadFilter();fl.type='bandpass';fl.frequency.value=fq;let gn=a.createGain(),t0=a.currentTime+when;gn.gain.setValueAtTime(v,t0);gn.gain.exponentialRampToValueAtTime(.001,t0+d);n.connect(fl).connect(gn).connect(a.destination);n.start(t0)}
+const SFX={coin:()=>{tone(1320,.08,'square',.05);tone(1760,.14,'square',.05,.07)},pop:()=>tone(600,.07,'sine',.12,0,900),clink:()=>{tone(2400,.06,'triangle',.06);tone(3100,.09,'triangle',.05,.05)},sizzle:()=>noise(.7,.05,4200),angry:()=>tone(220,.25,'sawtooth',.06,0,110),level:()=>[523,659,784,1047].forEach((q,i)=>tone(q,.16,'triangle',.1,i*.09)),bell:()=>{tone(880,.5,'sine',.12);tone(1320,.5,'sine',.06,.02)},critic:()=>[392,370,349,330].forEach((q,i)=>tone(q,.18,'square',.05,i*.12)),day:()=>[784,659,523,659,784].forEach((q,i)=>tone(q,.2,'triangle',.08,i*.14)),ach:()=>[523,784,1047,1568].forEach((q,i)=>tone(q,.22,'square',.05,i*.1)),tap:()=>tone(440,.04,'sine',.05),msg:()=>{tone(1175,.08,'sine',.1);tone(1568,.12,'sine',.1,.09)}};
+function sfx(k){try{SFX[k]?.()}catch{}}
+function toggleSound(){SND=!SND;try{localStorage.warteg24snd=SND?'1':'0'}catch{}$('#sndBtn').textContent=SND?'🔊':'🔇';if(SND){ac();sfx('pop')}}
+addEventListener('pointerdown',()=>{if(AC&&AC.state=='suspended')AC.resume()});
+document.addEventListener('click',e=>{if(e.target.closest('aside button,nav button'))sfx('tap')});
+// musik dangdut pelan dari radio (dekorasi Radio jadul)
+setInterval(()=>{if(!SND||!AC||!S?.deco?.[7]||S.intro||!speed||S.bill)return;let b=beat++%8;if(b%4==0)tone(110,.18,'sine',.08,0,70);if(b%4==2)tone(150,.1,'sine',.05,0,100);if(b%2==1)noise(.05,.025,3000);if(b%2==0&&Math.random()<.8)tone(pick([392,440,523,587,659,784]),.28,'triangle',.022)},260);
 const seats=[[266,272],[312,272],[266,373],[312,373],[358,272],[358,373]],line=[[215,392],[169,392],[123,392],[77,392],[31,392]],capacity=()=>S.u[0]?6:4,night=()=>S.m%1440>=1320||S.m%1440<300;
 const lvl=()=>1+S.u.filter(Boolean).length,sizeMul=()=>C.sizeBase+C.sizeStep*(lvl()-1),lineCap=()=>Math.min(5,2+Math.floor((lvl()-1)/2));
 function reputation(d){S.r=Math.min(5,Math.max(1,S.r+d))}
-const wageOf=w=>Math.round(ST.roles[w.role][1]*ST.traits[w.trait][2]*ST.shifts[w.shift][2]*(1+C.lvWage*((w.lv||1)-1))),rentNow=()=>Math.round(C.rent*(1+Math.floor((S.day-1)/7)*C.rentGrow));
+const wageOf=w=>Math.round(ST.roles[w.role][1]*ST.traits[w.trait][2]*ST.shifts[w.shift][2]*(1+C.lvWage*((w.lv||1)-1))*(w.raise||1)),rentNow=()=>Math.round(C.rent*(1+Math.floor((S.day-1)/7)*C.rentGrow));
 function candidates(){let used=S?S.staff.map(w=>w.name):[];return [0,1,2].map(k=>{let name;do name=pick(ST.names);while(used.includes(name));used.push(name);let lv=Math.random()<.08?3:Math.random()<.22?2:1;return {name,role:k,trait:pick([0,0,1,2,3,4]),shift:0,tired:0,acc:0,off:false,lv,xp:C.staffLv[lv]}})}
 const expert=role=>working(role).some(w=>w.lv>=5),perks=['Ahli: tip +2k per pembeli','Ahli: cuci 2 piring sekaligus','Ahli: masakan 30% lebih awet'];
-function gainXp(w){w.xp=(w.xp||0)+1;if(w.lv<5&&w.xp>=C.staffLv[w.lv+1]){w.lv++;story('⭐ '+w.name+' naik ke Lv '+w.lv+(w.lv==5?' • '+perks[w.role]:' • kerja makin cepat, gaji naik 10%'))}}
+function gainXp(w){w.xp=(w.xp||0)+1;if(w.lv<5&&w.xp>=C.staffLv[w.lv+1]){w.lv++;sfx('level');story('⭐ '+w.name+' naik ke Lv '+w.lv+(w.lv==5?' • '+perks[w.role]:' • kerja makin cepat, gaji naik 10%'))}}
 function onShift(w){if(w.off)return false;let m=S.m%1440;return w.shift==2||(w.shift==0?m>=300&&m<1020:m<300||m>=1020)}
 function working(role){return S.staff.filter(w=>w.role==role&&onShift(w))}
 function power(w){let m=(S.m-300)%1440;return ST.traits[w.trait][1]*(1+C.lvBonus*((w.lv||1)-1))*(w.shift==2&&m>=960?.6:1)}
 function special(d){let dom=(d-1)%30+1,wd=(d-1)%7;return [25,26,27].includes(dom)?'gajian':dom>=18&&dom<=22?'tuatua':wd==4?'jumat':wd==5?'malming':null}
-function planDay(){if(!S.reg)S.reg={};let id=special(S.day),sp=C.specials[id];S.special=id?{id,label:sp[0],icon:sp[1]}:null;S.plan={};
+function planDay(){if(!S.reg)S.reg={};S.criticAt=S.day>=3&&Math.random()<.3?Math.round((10+Math.random()*10)*60):null;if(S.inbox)S.inbox=S.inbox.filter(x=>x.day>=S.day-2||x.ans!=null).slice(-15);let id=special(S.day),sp=C.specials[id];S.special=id?{id,label:sp[0],icon:sp[1]}:null;S.plan={};
 for(let r of C.regulars){S.reg[r[0]]??={love:0,debt:0};if(Math.random()<.85)S.plan[r[0]]=Math.round((r[3][0]+Math.random()*(r[3][1]-r[3][0]))*60)}}
 function dayMod(){let sp=S.special&&C.specials[S.special.id],h=(S.m%1440)/60;return {traffic:(sp?sp[2]:1)*(S.special?.id=='malming'&&(h>=18||h<2)?1.7:1),budget:sp?sp[3]:1,rich:S.special?.id=='gajian'}}
-function story(text){S.a.story.push(text);say('📣 '+text)}
+function story(text){S.a.story.push(text);say('📣 '+text,true)}
 function loveUp(name){let R=S.reg[name],r=C.regulars.find(r=>r[0]==name);if(R.love>=5)return;R.love++;
 if(R.love==3){story(r[4]);if(R.debt){S.c+=Math.round(R.debt*1.5);S.a.sales+=Math.round(R.debt*1.5);R.debt=0}}
 if(R.love==5){story(r[5]);reputation(.15);S.c+=200;S.a.sales+=200;if(name=='Bu Tini')S.nextOrder=true}}
 function offerOrder(){let dishes=S.slots.filter(i=>i&&F[i][1]<=20),dish=pick(dishes);if(!dish)return;let n=12+Math.min(S.day,20)+Math.floor(Math.random()*9),due=S.m+300+Math.floor(Math.random()*5)*60;
-S.offer={from:S.nextOrder?'Arisan Bu Tini':pick(C.groups),n,dish,due,per:Math.round((F[dish][1]+6)*C.orderMarkup)};S.nextOrder=false;S.choice='order';show(6)}
+S.offer={from:S.nextOrder?'Arisan Bu Tini':pick(C.groups),n,dish,due,per:Math.round((F[dish][1]+6)*C.orderMarkup)};S.nextOrder=false;S.choice='order';sfx('bell');show(6)}
 function packOrder(k=5,auto=false){let o=S.order;if(!o||o.state!='open')return;k=Math.min(k,o.n-o.done,S.stock[o.dish],S.stock[0]);if(k<=0)return auto||say(S.stock[0]<1?'Nasi habis, masak dulu!':F[o.dish][0]+' habis, masak dulu!');
 S.stock[o.dish]-=k;S.stock[0]-=k;o.done+=k;if(!auto)burst(150,230,'📦+'+k)}
 function settleOrder(){let o=S.order,ratio=o.done/o.n,pay=Math.round(o.done*o.per*(ratio>=1?1:.6));S.c+=pay;S.a.sales+=pay;S.a.group+=pay;
@@ -72,15 +117,50 @@ const ACH=[['first','Pembeli pertama',100,()=>S.life.served>=1],['p100','Seratus
 ['nolost','Nggak ada yang kabur (min. 40 pembeli sehari)',300,b=>b&&b.count>=40&&!b.lost],['nowaste','Nol basi (min. 30 pembeli sehari)',300,b=>b&&b.count>=30&&!b.waste],['legend','Warteg Legendaris (★ 4,8)',1000,()=>S.r>=4.8],
 ['team','Tim solid (4 pegawai)',300,()=>S.staff.length>=4],['lv9','Warteg sultan (Lv 9)',1000,()=>lvl()>=9],['deco','Interior cantik (semua dekorasi)',800,()=>C.deco.every((_,i)=>S.deco[i])],
 ['order5','Jago rombongan (5 pesanan lengkap)',600,()=>S.life.orders>=5],['love5','Kesayangan warga (♥5)',400,()=>Object.values(S.reg).some(R=>R.love>=5)],['loveall','Semua sayang (semua ♥5)',1500,()=>C.regulars.every(r=>S.reg[r[0]]?.love>=5)],
-['branch2','Juragan cabang',500,()=>owned().length>=2],['branch4','Raja warteg (4 cabang)',3000,()=>owned().length>=4],['week4','Bertahan 4 minggu',500,()=>S.day>=28],['rich','Tabungan Rp50 jt',0,()=>S.c>=50000]];
-function checkAch(b){for(let [id,name,rw,ok] of ACH)if(!S.ach[id]&&ok(b)){S.ach[id]=S.day;S.c+=rw;(S.a.story||[]).push('🏆 '+name+(rw?' • +'+rw+'k':''));say('🏆 Prestasi: '+name)}}
+['branch2','Juragan cabang',500,()=>owned().length>=2],['branch4','Raja warteg (4 cabang)',3000,()=>owned().length>=4],['cert3','Warteg bersertifikat (3 sertifikat kritikus)',1000,()=>S.cert>=3],['week4','Bertahan 4 minggu',500,()=>S.day>=28],['rich','Tabungan Rp50 jt',0,()=>S.c>=50000]];
+function checkAch(b){for(let [id,name,rw,ok] of ACH)if(!S.ach[id]&&ok(b)){S.ach[id]=S.day;S.c+=rw;sfx('ach');jxp(50);(S.a.story||[]).push('🏆 '+name+(rw?' • +'+rw+'k':''));say('🏆 Prestasi: '+name,true)}}
 const priceOf=i=>Math.round(F[i][2]*S.mkt[i]),marketOpen=()=>S.m<C.market.close,pantryTotal=()=>S.pantry.reduce((a,b)=>a+b,0);
-function buy(i,n){if(!marketOpen())return say('Pasar udah tutup, buka lagi besok jam 05:00');n=Math.min(n,C.market.cap-pantryTotal());if(n<=0)return say('Kulkas penuh!');let c=priceOf(i)*n;if(S.c<c)return say('Modal belum cukup');S.c-=c;S.a.cost+=c;S.pantry[i]+=n;say('🛒 '+C.market.items[i]+' +'+n)}
+function buy(i,n){if(!marketOpen())return say('Pasar udah tutup, buka lagi besok jam 05:00');n=Math.min(n,capNow()-pantryTotal());if(n<=0)return say('Kulkas penuh!');let c=priceOf(i)*n;if(S.c<c)return say('Modal belum cukup');S.c-=c;S.a.cost+=c;S.pantry[i]+=n;S.life.bought=(S.life.bought||0)+n;say('🛒 '+C.market.items[i]+' +'+n)}
 function moveMarket(){let r=S.rumor;S.mkt=S.mkt.map((v,i)=>Math.min(C.market.max,Math.max(C.market.min,+(1+(v-1)*.5+(Math.random()-.5)*.6).toFixed(2))));
 if(r&&Math.random()<.7)S.mkt[r.i]=r.up?+(1.3+Math.random()*.35).toFixed(2):+(.65+Math.random()*.1).toFixed(2);
 let i=pick(S.slots),up=Math.random()<.5;S.rumor={i,up};return 'Kabar pasar: besok harga '+C.market.items[i]+' katanya '+(up?'NAIK 📈':'TURUN 📉')}
 function cookCost(i){return S.pantry[i]?0:Math.round(priceOf(i)*C.market.rush)}
 function cookLabel(i){return S.pantry[i]?'Masak ✓':'Masak '+cookCost(i)+'k'}
+// ===== KRITIKUS =====
+function judge(p){let score=.4*(p.ws??.5)+.35*(p.fresh??.5)+.15*(S.dirty.length?0:1)+.1*Math.min(1,S.deco.filter(Boolean).length/4);
+if(score>=.55){S.cert=Math.min(3,(S.cert||0)+1);reputation(.3);S.hype=S.day+2;story('📰 Review kritikus: "Warteg ini juara!" Dapat Sertifikat Warteg Enak & lagi viral 3 hari')}else{reputation(-.15);story('📰 Review kritikus: "Biasa aja…" ★ turun. Lain kali layani lebih cepat & lauk segar')}checkAch()}
+// ===== LEVEL JURAGAN & MISI =====
+const JT=[['Juragan Gang',0],['Juragan RT',100],['Juragan Kampung',300],['Juragan Kecamatan',700],['Juragan Kota',1400],['Juragan Provinsi',2600],['Raja Warteg',4500]];
+const jlv=()=>JT.filter(x=>S.jxp>=x[1]).length,capNow=()=>C.market.cap+5*(jlv()-1);
+function jxp(n){let a=jlv();S.jxp+=n;if(jlv()>a){sfx('level');story('👑 Naik jadi '+JT[jlv()-1][0]+'! Kulkas +5 paket')}}
+const MIS=[['Layani 10 pembeli',()=>[S.life.served,10],100],['Belanja bahan di pasar (tab Dapur)',()=>[S.life.bought||0,1],60],['Rekrut tukang cuci',()=>[S.staff.some(w=>w.role==1)?1:0,1],120],['Beli upgrade pertama',()=>[S.u.filter(Boolean).length,1],120],['Pasang 1 dekorasi',()=>[S.deco.filter(Boolean).length,1],100],
+['Layani 3 pelanggan tetap pakai lauk favoritnya',()=>[S.life.favs||0,3],150],['Selesaikan 1 pesanan rombongan',()=>[S.life.orders,1],200],['Punya 3 pegawai',()=>[S.staff.length,3],200],['Bikin pegawai naik ke Lv 2',()=>[Math.max(0,...S.staff.map(w=>w.lv||1))>=2?1:0,1],150],['Warteg Lv 4',()=>[lvl(),4],250],
+['Layani 300 pembeli',()=>[S.life.served,300],300],['Dapat sertifikat dari kritikus',()=>[S.cert||0,1],400],['Buka cabang pertama',()=>[owned().length-1,1],500],['Bikin 1 pelanggan tetap ♥5',()=>[Math.max(0,...Object.values(S.reg).map(R=>R.love)),5],400],['Warteg Lv 7',()=>[lvl(),7],600],
+['Punya 3 cabang',()=>[owned().length,3],1000],['Layani 2000 pembeli',()=>[S.life.served,2000],1500],['Punya pegawai Lv 5 (Ahli)',()=>[Math.max(0,...S.staff.map(w=>w.lv||1)),5],800],['Punya 4 cabang',()=>[owned().length,4],2000],['Layani 5000 pembeli',()=>[S.life.served,5000],3000]];
+function checkMission(){let x=MIS[S.mis];if(!x)return;let [a,b]=x[1]();if(a>=b){S.mis++;S.c+=x[2];S.a.story?.push('🎯 Misi beres: '+x[0]+' • +'+x[2]+'k');sfx('ach');say('🎯 Misi beres: '+x[0]+' • +'+x[2]+'k',true);jxp(30+Math.round(x[2]/10))}}
+function missionText(){let x=MIS[S.mis];if(!x)return '👑 Semua misi beres!';let [a,b]=x[1]();return '🎯 '+x[0]+' '+Math.min(a,b)+'/'+b}
+// ===== KOTAK PESAN =====
+let chatI=-1;
+const MSG={
+raise:{ok:()=>S.staff.length>0,make(){let w=pick(S.staff);return {who:w.name,av:['🧑‍🍳','🧽','👨‍🍳'][w.role],p:{name:w.name},text:'Bos, boleh naik gaji dikit nggak? Kerjaan makin banyak nih 🙏',opts:['Naikin 15%','Belum bisa dulu']}},
+ ans(m,k){let w=S.staff.find(x=>x.name==m.p.name);if(!w)return 'Udah nggak kerja di sini.';if(!k){w.raise=+((w.raise||1)*1.15).toFixed(2);w.xp+=25;return 'Makasih banyak bos! Makin semangat 💪'}if(Math.random()<.3){S.staff.splice(S.staff.indexOf(w),1);return 'Yaudah bos, saya pamit aja ya. Makasih selama ini 🙏'}return 'Yaudah deh bos, nggak papa…'}},
+supplier:{ok:()=>true,make(){let i=pick(S.slots),c=Math.round(F[i][2]*5*.7);return {who:'Pak Haji Supplier',av:'🧔',p:{i,c},text:'Assalamualaikum, ada stok '+C.market.items[i]+' bagus nih. 5 paket cuma '+c+'k (diskon 30%). Mau diantar?',opts:['Ambil','Lain kali']}},
+ ans(m,k){if(k)return 'Siap, kabarin aja kalau butuh.';let n=Math.min(5,capNow()-pantryTotal());if(n<=0)return 'Kulkasnya penuh ya? Lain kali deh.';if(S.c<m.p.c)return 'Wah modalnya kurang ya, nggak papa.';S.c-=m.p.c;S.a.cost+=m.p.c;S.pantry[m.p.i]+=n;return 'Udah diantar '+n+' paket ke dapur ya 👍'}},
+regular:{ok:()=>!S.loc,make(){let r=pick(C.regulars),lines={'Pak RT':'Besok kerja bakti, warteg buka pagi kan? Bapak-bapak pada mau sarapan.','Bu Tini':'Mbak/Mas, lodehnya kemarin enak banget. Besok masak lagi ya!','Bang Jali':'Bro, sambelnya tambahin dong, teman ojol pada nanyain 🔥','Mas Dodi':'Bu, aku lagi skripsian nih, boleh nongkrong lama ya hehe','Pak Mandor':'Proyek lagi lembur, ada nasi bungkus buat malam?','Neng Sari':'Kak, warteg kakak aesthetic banget, boleh aku bikin konten?'};return {who:r[0],av:['👨‍💼','👩','🛵','🎓','👷','💁‍♀️'][C.regulars.indexOf(r)],p:{name:r[0]},text:lines[r[0]],opts:['Siap, ditunggu! 😊','Lihat nanti ya']}},
+ ans(m,k){if(k)return 'Oke deh…';if(Math.random()<.5)loveUp(m.p.name);else S.reg[m.p.name].love=Math.min(5,S.reg[m.p.name].love);return 'Mantap, makasih ya! ❤️'}},
+rt:{ok:()=>true,make(){return {who:'Pak RW',av:'👳',p:{},text:'Warga mau ngadain '+pick(['lomba 17-an','pengajian akbar','jalan sehat','renovasi pos ronda'])+'. Warteg mau ikut nyumbang?',opts:['Nyumbang 100k','Maaf, lagi seret']}},
+ ans(m,k){if(k)return 'Nggak papa, semoga lancar usahanya.';if(S.c<100)return 'Kasnya kurang, lain kali aja.';S.c-=100;reputation(.08);return 'Alhamdulillah, nama warteg disebut pas acara! ★ naik'}},
+ojol:{ok:()=>true,make(){return {who:'Aplikasi OjolKu',av:'📱',p:{},text:'Gabung promo ongkir 3 hari? Pesanan naik, tapi bayaran ojol dipotong 15%.',opts:['Gabung promo','Nggak dulu']}},
+ ans(m,k){if(k)return 'Oke, kabarin kalau berubah pikiran.';S.ojolPromo=S.day+2;return 'Promo aktif 3 hari! Siap-siap ojol rame 🛵'}},
+loan:{ok:()=>S.c>400,make(){return {who:'Teman SMA',av:'🙋‍♂️',p:{},text:'Bro/Sis, pinjem 200k dong, minggu depan dibalikin plus traktir 🙏',opts:['Kasih pinjam','Maaf ya']}},
+ ans(m,k){if(k)return 'Yah oke deh 😅';S.c-=200;S.lent=S.lent||[];S.lent.push({d:S.day+4+Math.floor(Math.random()*3),a:Math.random()<.75?260:0});return 'Makasih banget! Nanti aku balikin 🙏'}},
+collab:{ok:()=>S.r>=3.5,make(){return {who:'Food Vlogger Lokal',av:'🎥',p:{},text:'Halo kak, aku mau review warteg kakak di channel. Cukup makan gratis aja, gimana?',opts:['Boleh!','Nggak dulu']}},
+ ans(m,k){if(k)return 'Oke kak, sukses ya!';S.c-=40;S.hype=Math.max(S.hype||0,S.day+1);reputation(.05);return 'Videonya tayang besok! Siap-siap rame 📈'}}};
+function newMsg(){let ks=Object.keys(MSG).filter(k=>MSG[k].ok()&&!S.inbox.some(m=>m.k==k&&m.ans==null));if(!ks.length)return;let k=pick(ks),m=MSG[k].make();S.inbox.push({k,...m,day:S.day,at:S.m,ans:null,reply:'',read:false});sfx('msg');say('💬 Pesan baru dari '+m.who)}
+function answer(i,k){let m=S.inbox[i];if(!m||m.ans!=null)return;m.ans=k;m.reply=MSG[m.k].ans(m,k);save();show(11)}
+// ===== INSTALL DI HP =====
+let installEvt=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e});
+function installApp(){if(installEvt){installEvt.prompt();installEvt=null}else say('Buka di https://fadeladzandika.github.io/warteg-24jam lalu: Android → menu ⋮ → Install app • iPhone → Share → Add to Home Screen',true)}
 function hire(k){let w=S.cand[k];if(!w)return;if(S.staff.length>=ST.max)return say('Maksimal '+ST.max+' pegawai');S.staff.push(w);S.cand.splice(k,1);say(w.name+' mulai kerja!')}
 function fire(k){let w=S.staff[k];S.c-=wageOf(w);S.a.buy+=wageOf(w);S.staff.splice(k,1);say(w.name+' pamit • pesangon '+wageOf(w)+'k')}
 function arrive(type,reg){
@@ -90,21 +170,21 @@ if(reg)i=S.slots.includes(reg[2])?reg[2]:pick(S.slots.filter(x=>x&&S.stock[x]))?
 if(!i)return;
 let w=C.wait+decoWait()+(S.u[3]?20:0)+(S.staff.some(x=>x.trait==3&&onShift(x))?14:0)+(night()&&S.u[4]?28:0)-(j==1?15:0);
 let p={j,k,i,q,w,left:w+10,state:'wait',x:-20,y:420,price:Math.round((F[i][1]+6*q)*C.prices[S.price])};if(reg){p.reg=reg[0];p.love=S.reg[reg[0]].love;p.fav=i==reg[2]}S.people.push(p);return p}
-function clean(i){S.dirty=S.dirty.filter(k=>k!=i);burst(...seats[i],'✦')}
+function clean(i){S.dirty=S.dirty.filter(k=>k!=i);sfx('clink');burst(...seats[i],'✦')}
 function burst(x,y,label){fx.push({x,y,label,t})}
 function leave(p){p.state='out';p.left=16}
-function pay(p){let R=p.reg&&S.reg[p.reg],n=p.price+(R?R.love*2:0)+(S.u[5]?4:0)+(expert(0)?2:0);
+function pay(p){let R=p.reg&&S.reg[p.reg],n=Math.round((p.price+(R?R.love*2:0)+(S.u[5]?4:0)+(expert(0)?2:0))*(p.j==1&&S.ojolPromo>=S.day?.85:1));
 if(p.reg=='Mas Dodi'&&R.love<3&&Math.random()<.4){R.debt+=n;say('Mas Dodi: "Ngutang dulu ya, nanti dibayar!"');n=0}
-S.c+=n;S.a.sales+=n;S.a.count++;S.life.served++;if(S.life.served%25==1)checkAch();reputation(C.gain*(5.3-S.r)/2.3);if(n)burst(p.x,p.y-40,'+'+n+'k');if(R){if(p.fav)loveUp(p.reg);else say(p.reg+': "Yah, '+F[C.regulars.find(r=>r[0]==p.reg)[2]][0]+' nggak ada ya…"')}if(p.j!=1)S.dirty.push(p.seat);leave(p)}
+S.c+=n;S.a.sales+=n;S.a.count++;S.life.served++;if(S.life.served%25==1)checkAch();reputation(C.gain*(5.3-S.r)/2.3);if(n){burst(p.x,p.y-40,'+'+n+'k');sfx('coin')}jxp(1);if(p.critic)judge(p);if(R){if(p.fav){S.life.favs=(S.life.favs||0)+1;loveUp(p.reg)}else say(p.reg+': "Yah, '+F[C.regulars.find(r=>r[0]==p.reg)[2]][0]+' nggak ada ya…"')}if(p.j!=1)S.dirty.push(p.seat);leave(p)}
 function serve(p,auto=false){
 if(p.state!='wait')return;
 let seat=seats.findIndex((_,i)=>i<capacity()&&!S.dirty.includes(i)&&!S.people.some(b=>b.state=='eat'&&b.seat==i));
 if(!S.stock[p.i]||S.stock[0]<p.q)return auto||say('Masak '+F[S.stock[0]<p.q?0:p.i][0]+' dulu!');
 if(seat<0&&p.j!=1)return auto||say('Bangku penuh, cek piring kotor!');
-S.stock[p.i]--;S.stock[0]-=p.q;if(p.j==5&&p.left>p.w/2){reputation(.32);say('Vlogger puas! +0,32 ★')}
+if(p.critic){p.fresh=1-S.age[p.i]/F[p.i][5];p.ws=Math.min(1,p.left/p.w)}sfx('pop');S.stock[p.i]--;S.stock[0]-=p.q;if(p.j==5&&p.left>p.w/2){reputation(.32);say('Vlogger puas! +0,32 ★')}
 if(p.j==1)return pay(p);p.state='eat';p.seat=seat;p.left=C.eat}
 function cook(i,auto=false){let f=F[i],cost=cookCost(i);if(S.queue.some(b=>b.i==i)||S.queue.length>=3||S.c<cost||S.stock[i]>f[3]/2)return auto||say(S.c<cost?'Modal kurang buat beli dadakan':'Cek stok atau antrean dapur');
-S.queue.push({i,left:Math.ceil(f[4]*(S.u[2]?.6:1))});if(S.pantry[i])S.pantry[i]--;else{S.c-=cost;S.a.cost+=cost;if(!auto)say('Bahan '+C.market.items[i]+' habis, beli dadakan '+cost+'k')}if(!auto)show(1)}
+S.queue.push({i,left:Math.ceil(f[4]*(S.u[2]?.6:1))});sfx('sizzle');if(S.pantry[i])S.pantry[i]--;else{S.c-=cost;S.a.cost+=cost;if(!auto)say('Bahan '+C.market.items[i]+' habis, beli dadakan '+cost+'k')}if(!auto)show(1)}
 function finish(){
 let wage=S.staff.reduce((v,w)=>v+(w.off?0:wageOf(w)),0),rent=S.day%7?0:Math.round(rentNow()*L()[5]),bonus=S.a.count>=C.goal?C.bonus:0;S.c+=bonus-wage-rent-C.electric;
 if(S.order)settleOrder();let dodi=S.reg['Mas Dodi'];if(dodi?.debt&&Math.random()<.3){S.a.story.push('Mas Dodi bayar utang '+Math.round(dodi.debt*1.2)+'k');S.c+=Math.round(dodi.debt*1.2);S.a.sales+=Math.round(dodi.debt*1.2);dodi.debt=0}
@@ -116,7 +196,8 @@ if(S.c<150){let need=300-S.c,debt=Math.round(need*(1+C.loanFee));S.loan+=debt;S.
 checkAch(S.a);
 let news=[];for(let w of [...S.staff]){if(w.shift==2&&!w.off){w.tired++;if(w.tired>=3&&Math.random()<.35){S.staff.splice(S.staff.indexOf(w),1);news.push(w.name+' resign, kecapekan kerja 24 jam')}}else w.tired=0}
 for(let w of S.staff){w.off=w.trait==4&&Math.random()<.3;if(w.off)news.push(w.name+' bolos hari ini')}
-S.bill.news=[...S.a.story,...news];S.cand=candidates();S.m=300;S.day++;planDay();S.bill.news.push(moveMarket());if(S.special)S.bill.news.push('Besok: '+S.special.icon+' '+S.special.label);S.start=S.r;S.a=stats();show(4);save()}
+for(let l of (S.lent||[]).filter(l=>l.d<=S.day)){if(l.a){S.c+=l.a;news.push('🙋‍♂️ Teman SMA balikin utang '+l.a+'k + traktir!')}else news.push('🙋‍♂️ Teman SMA belum balikin utang… hilang deh 200k')}S.lent=(S.lent||[]).filter(l=>l.d>S.day);
+S.bill.news=[...S.a.story,...news];S.cand=candidates();S.m=300;S.day++;planDay();S.bill.news.push(moveMarket());sfx('day');if(S.special)S.bill.news.push('Besok: '+S.special.icon+' '+S.special.label);S.start=S.r;S.a=stats();show(4);save()}
 function tick(){
 if(S.bill||S.choice||S.intro||S.end)return;
 let m=++S.m,h=m/60;
@@ -124,7 +205,11 @@ if(m>=1740)return finish();
 if(m>=S.until)S.event='';
 if([460,690,910,1140,1400].includes(m)){let e=pick(['Hujan deras','Mati listrik','Vlogger','Preman']);if(e=='Preman'){S.choice='preman';show(6);return}if(e=='Vlogger'||e=='Langganan')arrive(e=='Vlogger'?5:6);else{S.event=e;S.until=m+(e=='Hujan deras'?90:40)}say(e+(e=='Mati listrik'?' • Kompor berhenti':e=='Vlogger'?' • Cepat layani!':''))}
 let rush=h>=6&&h<8||h>=11&&h<13||h>=18&&h<20||h>=23&&h<25;
-if(Math.random()<C.traffic[rush?0:h>=25||h<6?2:1]*(.55+S.r*.15)*[1.25,1,.83][S.price]*(night()&&S.u[6]?1.45:1)*(S.event=='Hujan deras'?.83:1)*dayMod().traffic*sizeMul()*L()[2])arrive();
+if(Math.random()<C.traffic[rush?0:h>=25||h<6?2:1]*(.55+S.r*.15)*[1.25,1,.83][S.price]*(night()&&S.u[6]?1.45:1)*(S.event=='Hujan deras'?.83:1)*dayMod().traffic*sizeMul()*L()[2]*(S.hype>=S.day?1.35:1)*(1+.03*(S.cert||0))*(S.ojolPromo>=S.day?1.15:1))arrive();
+if(m===S.criticAt){let p=arrive(pick(L()[3].filter(j=>j!=1)));if(p){p.critic=true;sfx('critic');say('🕵️ Ada pembeli mencurigakan… kacamata hitam, bawa buku catatan. Layani yang terbaik!',true)}else S.criticAt=m+20}
+if([540,900,1260].includes(m)&&Math.random()<.5)newMsg();
+if(S.event=='Hujan deras'&&m%3==0)noise(.9,.015,1200);
+if(m%5==0)checkMission();
 for(let r of C.regulars)if(!S.loc&&S.plan[r[0]]===m){let p=arrive(null,r);if(!p)S.plan[r[0]]=m+15;else{say('👋 '+r[0]+' datang'+(p.fav?'':' • lauk favoritnya nggak ada!'));if(S.reg[r[0]].love>=3)arrive(r[1])}}
 if(m==420&&S.day>=2&&!S.order&&(S.nextOrder||S.special?.id=='gajian'||Math.random()<C.orderChance)){offerOrder();if(S.choice)return}
 if(m==660&&S.special?.id=='jumat'){S.choice='jumat';show(6);return}
@@ -135,7 +220,7 @@ for(let w of working(1)){w.acc=(w.acc||0)+power(w);if(w.acc>=6&&S.dirty.length){
 let cooks=working(2);if(cooks.length&&!b){let w=cooks[0];w.acc=(w.acc||0)+power(w)*cooks.length;if(w.acc>=4){w.acc=0;let i=[...S.slots].sort((a,b)=>S.stock[a]/F[a][3]-S.stock[b]/F[b][3])[0];if(S.stock[i]<=F[i][3]*.28&&cook(i,true)===undefined)gainXp(w)}}
 for(let w of working(0)){w.acc=(w.acc||0)+power(w);let p=S.people.find(p=>p.state=='wait');if(w.acc>=5&&p){w.acc=0;serve(p,true);if(p.state!='wait')gainXp(w)}else if(w.acc>=5&&S.order){w.acc=0;let d=S.order.done;packOrder(1,true);if(S.order?.done>d)gainXp(w)}}
 for(let p of S.people){
-if(--p.left<=0){if(p.state=='eat')pay(p);else if(p.state=='wait'){S.a.lost++;reputation(-C.loss);burst(p.x,p.y,'💨');if(p.reg){let R=S.reg[p.reg];R.love=Math.max(0,R.love-2);say(p.reg+' kecewa nunggu kelamaan… ♥ turun')}p.angry=true;leave(p)}}}
+if(--p.left<=0){if(p.state=='eat')pay(p);else if(p.state=='wait'){S.a.lost++;reputation(-C.loss);burst(p.x,p.y,'💨');sfx('angry');if(p.critic){reputation(-.3);story('📰 Kritikus kabur kelamaan nunggu, review pedas! ★ turun')}if(p.reg){let R=S.reg[p.reg];R.love=Math.max(0,R.love-2);say(p.reg+' kecewa nunggu kelamaan… ♥ turun')}p.angry=true;leave(p)}}}
 S.people=S.people.filter(p=>p.left>0);if(tab>=0&&m%3==0)show(tab);if(m%12==0)save()}
 const ink='#492d39',cream='#fff1ca',teal='#279490',red='#dc5034',brown='#984934',wood='#f6a45d',white='#fffdf0';
 function paint(c,l){g.fillStyle=c;g.fill();if(l){g.strokeStyle=ink;g.lineWidth=l;g.stroke()}}
@@ -145,10 +230,22 @@ function oval(x,y,r,h,c,l=0){g.beginPath();g.ellipse(x,y,r,h,0,0,7);paint(c,l)}
 function box(x,y,w,h,c,r=3,l=1.7){g.beginPath();g.roundRect(x,y,w,h,r);paint(c,l)}
 function txt(s,x,y,size,c=ink){g.fillStyle=c;g.textAlign='center';g.font='900 '+size+'px "Trebuchet MS",sans-serif';g.fillText(s,x,y)}
 function local(x,y,fn,s=1){g.save();g.translate(x,y);g.scale(s,s);fn();g.restore()}
-function person(x,y,j,moving=false,eating=false,angry=false){
+function person(x,y,j,moving=false,eating=false,angry=false,critic=false){
 let color=C.types[j][1],skin=j==3?'#d98958':'#ffbc86',hair='#3c2836',bob=Math.sin(t*10+x*.02);
 oval(x,y,15,5,'#46263744');local(x,y,()=>{
 for(let side of [-1,1]){box(side*5-3,-10,7,10+(moving?side*bob*3:0),hair);box(side*10-3,eating?-19+bob*3:-18,7,10,skin)}
+if(critic){
+poly('#c79762',[[-10,-23],[10,-23],[13,-4],[-13,-4]],2);
+path(cream,2,[-9,-18],[0,-10],[8,-18]);oval(-4,-8,1,1,ink);
+oval(0,-31,16,15,hair,2);oval(0,-29,15,12,skin,1.6);
+box(-14,-49,28,15,'#d5a673',[8,8,2,2],2);box(-14,-41,28,5,'#23595b',1,1);
+box(-19,-37,38,5,'#efc48b',3,2);path(ink,2,[-15,-30],[15,-30]);
+for(let a of [-7,7]){box(a-6,-32,12,9,'#203443',4,1.6);path('#8ac3c6',1.5,[a-3,-27],[a,-30])}
+path(ink,1.4,[-2,-21],[1,-21],[3,-22]);
+local(8,-12,()=>{g.rotate(-.18);box(-7,-7,14,15,teal,2,1.5);box(-5,-6,11,12,white,1,1);for(let i=-3;i<=3;i+=3)path('#ac907a',.8,[-3,i],[4,i]);oval(7,3,3,3,skin,1)});
+let writing=eating&&t%4<1.55,px=writing?7+Math.sin(t*29)*3:1,py=writing?-14+(t%4)*3:-17;
+path(ink,3,[px-10,py-5],[px,py]);path('#ffbf41',1.6,[px-10,py-5],[px-2,py-1]);oval(px-8,py-2,4,3.5,skin,1.3);
+return}
 box(-10,-23,20,18,color,5,2);if(!j)poly(red,[[-2,-21],[2,-21],[3,-11],[0,-9],[-2,-11]]);
 if(j==3)path(cream,3,[-7,-17],[-5,-9],[5,-9],[7,-17]);
 oval(0,-32,16,15,j==4?color:hair,2);oval(-1,-29,14,12,skin,1.6);
@@ -271,6 +368,14 @@ if(loc){for(let i=-edge;i<=edge;i++){let x=80*i; if(loc===1)path(cream,3,[x,543]
 for(let k=0;k<23;k++)fill(16+16*k,157,1,58,'#358b84');for(let y=157;y<215;y+=15)fill(16,y,368,1,'#358b84');
 if(d[0])for(let x=24;x<383;x+=16)for(let y=164;y<210;y+=15)poly(cream,[[x-4,y],[x,y-4],[x+4,y],[x,y+4]],0);for(let i=0;i<12;i++)for(let j=0;j<8;j++)fill(14+i*31,211+j*23,31,23,(i+j)%2?'#f7dbb2':'#ffebc9');
 for(let x of [9,381])box(x,95,10,304,red,2,2);
+let awards=Math.min(3,S.cert||0);
+if(awards){
+box(18,41,awards*29+5,32,brown,4,2);
+for(let i=0;i<awards;i++)local(35+i*29,57,()=>{
+box(-13,-13,26,26,'#ffbf39',2,1.5);box(-11,-11,22,22,cream,1,.9);
+poly(red,[[-3,1],[3,1],[4,9],[0,7],[-4,9]],.7);oval(0,2,4,4,'#ffbd26',.8);
+txt('★ ENAK',0,-4,5.6);path(white,1,[-2,1],[0,0])
+})}
 box(5,72,390,22,brown,5);for(let i=0;i<18;i++){let x=5+i*21.67,c=i%2?cream:'#ed6544';box(x,74,21.67,31,c,[2,2,9,9],1.3);fill(x+2,78,18,5,'#ffffff40')}
 box(111,64,178,40,cream,8,2.5);box(115,68,170,32,'#ae392e',6,0);txt('WARTEG',177,92,23,cream);txt('24 JAM',255,89,13,'#ffda82');
 let banner=day=='gajian'?'GAJIAN!':day=='tuatua'?'Promo hemat':day=='jumat'?'Jumat Berkah':S.u[6]?'✦ BUKA ✦':'NASI • LAUK';
@@ -286,7 +391,7 @@ if(!staffTags.some(tag=>tag.slot===190))local(178,125,()=>{g.translate(-224,-130
 local(369,123,()=>{g.translate(-359,-129);box(346,113,27,33,white);fill(347,114,25,8,red);txt(S.day,359,139,14);},.77);
 if(!staffTags.some(tag=>tag.slot===145))local(141,122,()=>{path(ink,3,[0,-21],[0,0]);g.scale(1,.52);g.rotate(t*(S.u[3]?6:1));for(let i=0;i<4;i++){g.rotate(Math.PI/2);box(4,-5,29,10,teal,5,1.3)}oval(0,0,8,8,wood,2)},.56);
 if(S.u[4])local(227,125,()=>{g.translate(-293,-128);box(265,111,56,35,ink);box(269,115,48,26,'#80ccc2');txt('⚽',293,135,17)},.91);interior(d,on);
-if(party||day=='gajian')for(let i=0;i<=20;i++){let x=10+i*19,y=58-12*Math.abs(Math.cos(i*Math.PI/10));if(i)path(ink,1.3,[x-19,58-12*Math.abs(Math.cos((i-1)*Math.PI/10))],[x,y]);oval(x,y+3,3,4,[wood,white,'#ff8380','#74f0cd'][i%4],1)}
+if(party||day=='gajian')for(let i=0;i<=20;i++){let x=10+i*19,y=58-12*Math.abs(Math.cos(i*Math.PI/10))-(awards&&i<7?25:0);if(i)path(ink,1.3,[x-19,58-12*Math.abs(Math.cos((i-1)*Math.PI/10))-(awards&&i<=7?25:0)],[x,y]);oval(x,y+3,3,4,[wood,white,'#ff8380','#74f0cd'][i%4],1)}
 put(202,()=>{
 box(24,166,109,36,'#79989a');box(23,162,111,14,'#b6cfc6');for(let x of [51,105]){oval(x,169,19,5,ink);oval(x,167,14,5,'#52c5ff');oval(x,187,5,5,ink);path(white,1,[x,184],[x+2,187]);hit(x,158,()=>show(1))}
 path(ink,4,[40,154],[26,145]);oval(51,155,21,10,ink);oval(51,151,21,6,'#63616b',1);for(let k=0;k<6;k++)oval(38+k*5,151-k%2*3,4,2,k%2?wood:'#8abc4c');
@@ -312,12 +417,18 @@ put(451,()=>{bike(50,453,'#1ca59a');oval(122,445,23,5,'#492d3933');oval(122,438,
 if(day=='jumat'||S.u[5])put(454,()=>{box(178,425,69,29,teal);box(174,420,77,9,wood);if(day=='jumat')for(let k=0;k<7;k++){let x=184+k%4*17+(k>3?8:0),y=420-Math.floor(k/4)*11;poly('#dca66b',[[x-8,y],[x-6,y-9],[x+3,y-13],[x+8,y]],1);path(teal,2,[x,y],[x,y-10])}txt(day=='jumat'?'GRATIS':'ES TEH',212,446,12,white)});
 if(party)put(453,()=>{person(308,454,2);oval(301,441,10,9,wood,1.5);path(brown,5,[305,439],[327,426]);oval(302,440,4,4,ink)});
 plant(372,453,1.1);
+if(S.hype>=S.day)put(459,()=>local(272,457,()=>{
+oval(0,0,23,4,'#492d3940');for(let a of [-1,1])path(ink,4,[a*16,0],[a*12,-32]);
+box(-19,-43,38,39,wood,3,2);box(-16,-40,32,33,white,1,1);
+box(-16,-40,32,12,red,1,0);txt('VIRAL!',0,-31,9,white);txt('📰',-7,-13,13);
+for(let i=0;i<4;i++)path(ink,1,[2,-24+i*4],[13-i%2*3,-24+i*4])
+}));
 if(day=='gajian')for(let i=0;i<3;i++)person(270+36*i,450+Math.sin(t*3+i)*2,i,true);
 let labels=[];
 for(let p of S.people){let [x,y]=p.state=='out'?[460,480]:p.state=='eat'?seats[p.seat]:line[p.k],moving=Math.hypot(x-p.x,y-p.y)>2;
 {let dx=x-p.x,dy=y-p.y,dist=Math.hypot(dx,dy),st=Math.min(dist,C.walk*wdt*(p.state=='out'?1.2:1));if(dist>0){p.x+=dx/dist*st;p.y+=dy/dist*st}}
 let seated=p.state=='eat'&&!moving;
-put(p.y,()=>{person(p.x,p.y,p.j,moving,seated,p.angry);if(p.reg=='Pak RT')box(p.x-13,p.y-48,26,12,ink,3)});
+put(p.y,()=>{person(p.x,p.y,p.j,moving,seated,p.angry,p.critic);if(!p.critic&&p.reg=='Pak RT')box(p.x-13,p.y-48,26,12,ink,3)});
 if(seated)put(y+2,()=>platter(x,y+5,p.i,.88));
 if(p.state=='wait'){hit(p.x,p.y-21,()=>serve(p));labels.push(()=>{let b=y-66;box(x-20,b-14,40,27,cream,9,1.6);platter(x,b-2,p.i,.9);box(x-14,b+6,28,4,'#e2baa1',2,0);box(x-14,b+6,28*Math.max(0,Math.min(1,p.left/p.w)),4,p.left/p.w<.35?red:teal,2,0);if(p.j>=3&&p.j!=4)txt(p.j==3?'×2':p.j==5?'📷':'♥',x+13,b-5,10,red);hit(x,b,()=>serve(p))})}
 if(p.reg&&(seated||p.state=='wait'))labels.push(()=>{let b=y-(seated?61:92);box(x-21,b-10,42,20,ink,5,0);g.save();g.fillStyle=white;g.textAlign='center';g.font='900 10px sans-serif';g.fillText(p.reg,x,b,41);txt('♥'.repeat(Math.max(0,Math.min(5,p.love||0))),x,b+9,9,'#ff9985');g.restore()})
@@ -337,7 +448,8 @@ names[8]='Juragan';const navTabs=[0,1,2,3,8,4];icons[8]='M5 25h20 M7 25V12 M23 2
 $('nav').innerHTML=navTabs.map(i=>[names[i],i]).map(([n,i])=>`<button onclick="openTab(${i})"><svg viewBox="0 0 30 30"><path d="${icons[i]}" stroke="${ink}" fill="${[wood,'#86cbbe','#ffab82','#ff7452',white,,,,'#ffd36b'][i]}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>${n}</button>`).join('');
 function btn(label,fn,c=''){return '<button class="'+c+'" onclick="'+fn+'">'+label+'</button>'}
 function row(a,b,d=''){return '<div class=row><span>'+a+'<small>'+d+'</small></span>'+b+'</div>'}
-function openTab(i){if(!S.intro&&!S.bill&&!S.choice&&(i!=7||S.order))show(tab==i?-1:i)}
+names[9]='Misi Juragan';names[10]='💬 Pesan';
+function openTab(i){if(!S.intro&&!S.bill&&!S.choice&&(i!=7||S.order))show(tab==i||(i==10&&tab==11)?-1:i)}
 function act(fn){fn();save();show(tab)}
 function upgrade(i){if(!S.u[i]&&S.c>=upCost(i)){S.c-=upCost(i);S.a.buy+=upCost(i);S.u[i]=true;if(i==7&&S.u[1])S.slots.push(7);if(i==1)S.slots.push(...[1,2,3,4,5,6,7].filter(k=>!S.slots.includes(k)&&(k!=7||S.u[7])).slice(0,2),...[]);say('Sip, terpasang!')}else say('Modal belum cukup')}
 function swap(i){let j=S.slots.findIndex(k=>k&&S.stock[k]==0&&!S.queue.some(b=>b.i==k));if(j<0)return say('Tunggu satu lauk habis dulu');S.slots[j]=i;show(0)}
@@ -350,14 +462,14 @@ show(-1);save()}
 function show(i){
 let scroll=i==tab?panel.scrollTop:0;tab=i;panel.hidden=i<0;if(i<0)return;
 panel.className=i==4?'bill':'';
-let s='<section><h2>'+(i==5?'Yuk, buka warteg!  '+S.intro+'/3':i==6?{preman:'Ada yang minta jatah…',order:'📦 Pesanan rombongan!',jumat:'🤲 Jumat Berkah'}[S.choice]||'':i==7?'📦 Rombongan':i==4?'Nota Harian • '+(S.bill?.day||S.day):names[i])+'</h2>'+(!S.bill&&(i<5||i==7||i==8)?btn('✕','show(-1)'):'')+'</section>';
-if(i==5)s+='<p>'+['','Ketuk pembeli atau pesanannya sebelum garis sabarnya habis. Ojol langsung bawa pulang.','Ketuk panci atau buka Dapur untuk masak. Cek umur lauk biar nggak basi.','Ketuk piring kotor supaya bangku bisa dipakai lagi. Nggak ada batas waktu: besarin warteg, buka cabang, kumpulin prestasi!'][S.intro]+'</p>'+btn(S.intro==3?'Buka sekarang!':'Lanjut','S.intro=(S.intro+1)%4;show(S.intro?5:-1);save()','go');
+let s='<section><h2>'+(i==5?'Yuk, buka warteg!  '+S.intro+'/3':i==6?{preman:'Ada yang minta jatah…',order:'📦 Pesanan rombongan!',jumat:'🤲 Jumat Berkah'}[S.choice]||'':i==7?'📦 Rombongan':i==4?'Nota Harian • '+(S.bill?.day||S.day):i==11?(S.inbox[chatI]?.av||'')+' '+(S.inbox[chatI]?.who||''):names[i])+'</h2>'+(!S.bill&&(i<5||i>=7)?(i==11?btn('← Pesan','show(10)'):btn('✕','show(-1)')):'')+'</section>';
+if(i==5)s+='<p>'+['','Ketuk pembeli atau pesanannya sebelum garis sabarnya habis. Ojol langsung bawa pulang.','Ketuk panci atau buka Dapur untuk masak. Cek umur lauk biar nggak basi.','Ketuk piring kotor supaya bangku bisa dipakai lagi. Ikutin misi 🎯 di atas biar makin jago. Nggak ada batas waktu: besarin warteg, buka cabang, kumpulin prestasi!'][S.intro]+'</p>'+btn(S.intro==3?'Buka sekarang!':'Lanjut','S.intro=(S.intro+1)%4;show(S.intro?5:-1);save()','go');
 if(i==6&&S.choice=='preman')s+='<p>Bayar Rp50.000 atau tolak dengan risiko reputasi turun kalau dia bikin rusuh.</p>'+btn('Bayar','choice(true)')+' '+btn('Tolak','choice(false)','go');
 if(i==6&&S.choice=='order'){let o=S.offer;s+='<p><b>'+o.from+'</b> pesan <b>'+o.n+' nasi bungkus '+F[o.dish][0]+'</b>, diambil jam <b>'+time(o.due)+'</b>.</p><p>Bayaran <b>'+money(o.n*o.per)+'</b> kalau lengkap. Kalau kurang, cuma dibayar 60% dan reputasi turun.<small>Butuh '+o.n+' porsi nasi + '+o.n+' '+F[o.dish][0]+'. Pelayan yang nganggur ikut bantu bungkus.</small></p>'+btn('Tolak','choice(false)')+' '+btn('Terima','choice(true)','go')}
 if(i==6&&S.choice=='jumat')s+='<p>Bagi-bagi 15 nasi bungkus gratis ke orang lewat? Pakai stok nasi + Rp60.000. Reputasi naik.</p>'+btn('Nggak dulu','choice(false)')+' '+btn('Bagikan','choice(true)','go');
 if(i==7&&S.order){let o=S.order,left=o.due-S.m;s+='<p><b>'+o.from+'</b> • '+F[o.dish][0]+' • diambil '+time(o.due)+' ('+Math.floor(left/60)+'j '+left%60+'m lagi)</p><p style="font-size:22px;margin:4px 0">📦 '+o.done+' / '+o.n+'</p>'+row('Stok '+F[o.dish][0]+' '+S.stock[o.dish]+' • Nasi '+S.stock[0],btn('Bungkus 5','act(()=>packOrder(5))','go'),'Hati-hati, stok buat pembeli biasa ikut kepakai')+row('Masak '+F[o.dish][0],btn(cookLabel(o.dish),'act(()=>cook('+o.dish+'))'),'Atau buka Dapur');}
 if(i==0||i==1){if(i==0)s+='<p>Harga jual • makin murah, makin ramai.</p><section>'+['Murah','Normal','Mahal'].map((n,j)=>btn(n,'act(()=>S.price='+j+')',j==S.price?'on':'')).join('')+'</section>';
-else{s+='<h2 style="font-size:17px;margin-top:8px">🛒 Pasar '+(marketOpen()?'buka sampai 10:00':'tutup • buka lagi besok 05:00')+'</h2><p><small>Kulkas '+pantryTotal()+'/'+C.market.cap+' paket. Tanpa bahan di kulkas, masak = beli dadakan '+C.market.rush+'× harga.'+(S.rumor?' 🗞️ Besok '+C.market.items[S.rumor.i]+' katanya '+(S.rumor.up?'naik':'turun')+'.':'')+'</small></p>'+S.slots.map(k=>{let p=priceOf(k),d=S.mkt[k];return row(C.market.items[k]+' • 🧊'+S.pantry[k],marketOpen()?'<span>'+btn('+1','act(()=>buy('+k+',1))')+' '+btn('+3','act(()=>buy('+k+',3))','go')+'</span>':'','Buat '+F[k][0]+' • '+p+'k/paket '+(d>1.15?'<b style="color:#c63a25">▲ mahal</b>':d<.85?'<b style="color:#1b8a5a">▼ murah</b>':'• normal'))}).join('')+'<h2 style="font-size:17px;margin-top:12px">🔥 Kompor</h2>';s+='<p>'+(S.event=='Mati listrik'?'Listrik padam! ': '')+'Antrean '+S.queue.length+'/3 • '+(S.queue.map(b=>F[b.i][0]+' '+b.left+'m').join(' → ')||'Kompor siap')+'</p>'}
+else{s+='<h2 style="font-size:17px;margin-top:8px">🛒 Pasar '+(marketOpen()?'buka sampai 10:00':'tutup • buka lagi besok 05:00')+'</h2><p><small>Kulkas '+pantryTotal()+'/'+capNow()+' paket. Tanpa bahan di kulkas, masak = beli dadakan '+C.market.rush+'× harga.'+(S.rumor?' 🗞️ Besok '+C.market.items[S.rumor.i]+' katanya '+(S.rumor.up?'naik':'turun')+'.':'')+'</small></p>'+S.slots.map(k=>{let p=priceOf(k),d=S.mkt[k];return row(C.market.items[k]+' • 🧊'+S.pantry[k],marketOpen()?'<span>'+btn('+1','act(()=>buy('+k+',1))')+' '+btn('+3','act(()=>buy('+k+',3))','go')+'</span>':'','Buat '+F[k][0]+' • '+p+'k/paket '+(d>1.15?'<b style="color:#c63a25">▲ mahal</b>':d<.85?'<b style="color:#1b8a5a">▼ murah</b>':'• normal'))}).join('')+'<h2 style="font-size:17px;margin-top:12px">🔥 Kompor</h2>';s+='<p>'+(S.event=='Mati listrik'?'Listrik padam! ': '')+'Antrean '+S.queue.length+'/3 • '+(S.queue.map(b=>F[b.i][0]+' '+b.left+'m').join(' → ')||'Kompor siap')+'</p>'}
 for(let k of S.slots){let f=F[k],b=S.queue.find(b=>b.i==k);s+=row(f[0]+' × '+S.stock[k],b?b.left+' m':S.stock[k]<=f[3]/2?btn(cookLabel(k),'cook('+k+')','go'):'Cukup',i==0?money(f[1]*C.prices[S.price])+(S.stock[k]?' • basi '+Math.round(f[5]-S.age[k])+'m lagi':' • kosong'):'+'+f[3]+' porsi • '+Math.ceil(f[4]*(S.u[2]?.6:1))+' menit')}
 if(!i)for(let k of [1,2,3,4,5,6,7])if(!S.slots.includes(k)&&(k!=7||S.u[7]))s+=row(F[k][0],btn('Pasang','swap('+k+')'),'Ganti lauk kosong')}
 if(i==2){let tag=(w)=>ST.roles[w.role][0]+' • '+ST.traits[w.trait][0];s+='<p>Tim '+S.staff.length+'/'+ST.max+' • Gaji dibayar tiap tutup hari. Shift 24 jam bikin capek, bisa resign.<small>Makin sering kerja, pegawai naik level (maks Lv 5): makin cepat, gaji naik, dan di Lv 5 dapat keahlian khusus.</small></p>';
@@ -371,16 +483,22 @@ if(i==3)s+='<h2 style="margin-top:14px;font-size:17px">✨ Dekorasi</h2><p><smal
 if(i==4){let a=S.bill||S.a;s+='<p>'+L()[0]+' • '+owned().length+' cabang'+(S.loan?' • utang koperasi '+money(S.loan):'')+'</p>';for(let [n,v] of Object.entries({'Pelanggan terlayani':a.count,'Kabur':a.lost,'Porsi basi':a.waste,'Penjualan':money(a.sales),'Bahan':money(a.cost),'Upgrade & pesangon':money(a.buy),'Gaji':money(a.wage??S.staff.reduce((v,w)=>v+(w.off?0:wageOf(w)),0)),'Listrik':money(C.electric),'Sewa tiap 7 hari':money(a.rent??(S.day%7?0:rentNow())),'Rombongan':money(a.group||0),'Cabang lain':money(a.branch??0),'Bonus target':money(a.bonus??(a.count>=C.goal?C.bonus:0)),'Perubahan ★':(a.change??S.r-S.start).toFixed(2)}))s+=row(n,v);
 if(S.bill?.news?.length)s+='<p>📣 '+S.bill.news.join('<br>📣 ')+'</p>';if(S.bill)s+='<p>'+btn(S.end?'Main lagi':'Mulai hari '+S.day,'next()','go')+'</p>'}
 if(i==8){let h3=t=>'<h2 style="margin-top:14px;font-size:17px">'+t+'</h2>';
-if(S.loan)s+=row('🏦 Utang koperasi '+money(S.loan),btn('Bayar','act(payLoan)'),'Dicicil otomatis tiap tutup hari');
+s+=row('📲 Install di HP',btn('Install','installApp()','go'),'Main kayak aplikasi, bisa offline');if(S.loan)s+=row('🏦 Utang koperasi '+money(S.loan),btn('Bayar','act(payLoan)'),'Dicicil otomatis tiap tutup hari');
 s+=h3('🏪 Cabang')+C.locs.map((l,k)=>{let mine=owned().includes(k),b=k==S.loc?S:S.br[k];return row(l[0]+(k==S.loc?' 📍':''),k==S.loc?'<small>Di sini</small>':mine?btn('Pindah','goBranch('+k+')'):btn(money(l[1]),'act(()=>buyBranch('+k+'))','go'),mine?'★ '+b.r.toFixed(1)+' • Lv '+(1+b.u.filter(Boolean).length)+' • '+b.staff.length+' pegawai':l[6]+' • sewa ×'+l[5])}).join('')+'<p><small>Cabang yang nggak kamu jaga tetap jalan sendiri kalau ada pelayan, tukang cuci, dan koki. Hasilnya masuk tiap tutup hari.</small></p>';
 s+=h3('🏆 Prestasi '+Object.keys(S.ach).length+'/'+ACH.length)+ACH.map(([id,n,rw])=>row((S.ach[id]?'✅ ':'🔒 ')+n,'<small>'+(rw?'+'+rw+'k':'')+'</small>')).join('');
 s+=h3('💛 Pelanggan tetap')+(S.loc?'<p><small>Mereka langganan di warteg Pinggir Jalan.</small></p>':'')+C.regulars.map(r=>{let R=S.reg[r[0]]||{love:0};return row(r[0]+' <span class=stars>'+'♥'.repeat(R.love)+'♡'.repeat(5-R.love)+'</span>','<small>'+time(r[3][0]*60)+'–'+time(r[3][1]*60)+'</small>','Suka '+F[r[2]][0]+(R.debt?' • utang '+R.debt+'k':''))}).join('')}
+if(i==9){let lv=jlv(),cur=JT[lv-1],nx=JT[lv];s+='<div class=jlv><b>'+cur[0]+'</b><span>Lv '+lv+'</span><div class=bar><i style="width:'+(nx?Math.round((S.jxp-cur[1])/(nx[1]-cur[1])*100):100)+'%"></i></div><small>'+S.jxp+(nx?'/'+nx[1]+' XP • berikutnya: '+nx[0]:' XP • level tertinggi!')+'</small></div>';
+s+=MIS.map((x,k)=>k<S.mis?'<div class="mission done">✅ '+x[0]+'<small>+'+x[2]+'k</small></div>':k==S.mis?'<div class="mission now">🎯 '+x[0]+' '+Math.min(...x[1]())+'/'+x[1]()[1]+'<small>Hadiah +'+x[2]+'k • +'+(30+Math.round(x[2]/10))+' XP juragan</small></div>':k<S.mis+4?'<div class=mission>🔒 '+x[0]+'<small>+'+x[2]+'k</small></div>':'').join('')+'<p><small>XP juragan didapat dari ngelayanin pembeli, misi, dan prestasi. Tiap naik level, kulkas +5 paket.</small></p>'}
+if(i==10){s+=S.inbox.length?S.inbox.map((m,k)=>[m,k]).reverse().map(([m,k])=>'<div class="msgrow'+(m.read?'':' unread')+'" onclick="chatI='+k+';S.inbox['+k+'].read=true;show(11)"><span class=avatar>'+m.av+'</span><span class=who>'+m.who+'<small>'+(m.ans!=null?'✓ ':'')+m.text.slice(0,48)+'…</small></span><time>'+time(m.at)+'</time></div>').join(''):'<p><small>Belum ada pesan. Nanti pelanggan, pegawai, dan tetangga bakal ngechat kamu di sini.</small></p>'}
+if(i==11){let m=S.inbox[chatI];if(m){s+='<div class=chat><div class=bubble>'+m.text+'</div>'+(m.ans!=null?'<div class="bubble me">'+m.opts[m.ans]+'</div><div class=bubble>'+m.reply+'</div>':'')+'</div>'+(m.ans==null?'<div class=choices>'+m.opts.map((o,k)=>btn(o,'answer('+chatI+','+k+')',k?'':'go')).join('')+'</div>':'')}}
 if(panel.source!==s){panel.source=s;panel.innerHTML=s;panel.scrollTop=scroll}}
 function resize(){let d=Math.min(2,devicePixelRatio);cv.width=innerWidth*d;cv.height=innerHeight*d;scale=Math.min(innerWidth/395,(innerHeight-155)/465);ox=innerWidth/2-200*scale;oy=(innerHeight-505*scale)/2+8;g.setTransform(d*scale,0,0,d*scale,ox*d,oy*d);g.lineJoin=g.lineCap='round'}
 onresize=resize;resize();
 cv.onclick=e=>{if(S.choice||S.bill||S.intro)return;if(tab>=0)return show(-1);let x=(e.clientX-ox)/scale,y=(e.clientY-oy)/scale;targets.reverse().filter(a=>Math.abs(a.x-x)<=a.w/2&&Math.abs(a.y-y)<=a.h/2).sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y))[0]?.fn();save()};
 function setSpeed(v){speed=v;$('#speeds').innerHTML=['Ⅱ','1×','2×'].map((n,i)=>btn(n,'setSpeed('+i+')',v==i?'on':'')).join('')}
 function frame(now){let dt=Math.min(.1,(now-last)/1000);last=now;wdt=dt*(speed||0);t+=dt;acc+=dt*speed*C.minutesPerSecond;while(acc>=1){tick();acc--}
-scene();$('#clock').textContent='Hari '+(S.bill?.day||S.day)+' · '+time(S.m);$('#cash').textContent=money(S.c);$('#rep').textContent='Lv '+lvl()+' · ★ '+S.r.toFixed(2);$('#goal').textContent=(S.special?S.special.icon+' '+S.special.label+' · ':'')+(S.event||'⚑ '+Math.min(C.goal,S.a.count)+'/'+C.goal);let ob=$('#ordbtn');ob.hidden=!S.order;if(S.order)ob.textContent='📦 '+S.order.done+'/'+S.order.n+' · '+time(S.order.due);requestAnimationFrame(frame)}
+scene();$('#clock').textContent='Hari '+(S.bill?.day||S.day)+' · '+time(S.m);$('#cash').textContent=money(S.c);$('#rep').textContent='Lv '+lvl()+' · ★ '+S.r.toFixed(2)+(S.hype>=S.day?' 📰':'');$('#goal').textContent=(S.special?S.special.icon+' ':'')+(S.event?'⚠️ '+S.event:missionText());{let un=S.inbox.filter(m=>!m.read).length,dot=$('#inboxBtn .dot');dot.hidden=!un;dot.textContent=un}let ob=$('#ordbtn');ob.hidden=!S.order;if(S.order)ob.textContent='📦 '+S.order.done+'/'+S.order.n+' · '+time(S.order.due);requestAnimationFrame(frame)}
+$('#sndBtn').textContent=SND?'🔊':'🔇';
+if('serviceWorker'in navigator&&location.protocol=='https:'&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(S.intro&&!S.people.length){arrive(0);S.people[0].x=166;S.people[0].y=308};setSpeed(1);show(S.intro?5:S.choice?6:S.bill?4:-1);addEventListener('pagehide',save);requestAnimationFrame(frame)
 </script></html>
